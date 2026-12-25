@@ -418,6 +418,12 @@ h3 { font-size: 17px; font-weight: 700; line-height: 1.6; color: var(--color-tex
 /* Below 360px the bottle art runs past the right edge. Move the note back by the missing width */
 @media (max-width: 359.98px) {
   .visual .img-note { right: calc(14px + 360px - 100vw); }
+  /* Keep the offer card's button, labels and heading inside their boxes */
+  .offer-head { letter-spacing: .02em; }
+  .offer-body { padding-left: 10px; padding-right: 10px; }
+  .terms { grid-template-columns: 1fr 1.25fr 1fr; }
+  .terms li { font-size: 12px; gap: 3px; }
+  .btn-cta { font-size: 14px; gap: 6px; }
 }
 
 /* ==========================================================
