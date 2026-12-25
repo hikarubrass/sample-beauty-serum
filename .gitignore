@@ -1,0 +1,31 @@
+# 秘密の値
+.env
+.env.*
+env.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+secrets*
+
+# 作ったもの・書き出した大きなファイル
+node_modules/
+dist/
+build/
+*.zip
+*.mp4
+*.mov
+*.psd
+# 表示確認のスクリーンショット（作り直せる・大きい）
+screenshots/
+
+# OS・エディタのごみ
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+.vscode/
+.idea/

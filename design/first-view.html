@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【制作サンプル】MIZUNOHA モイストセラム｜ファーストビュー案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* カラー（design-guide.md と同じ） */
+  --color-main: #2e5e63;        /* 水草色：ブランド・見出し・バッジ */
+  --color-main-pale: #e3eeee;   /* 水色の面 */
+  --color-accent: #efe4d6;      /* 素肌のベージュ：面・飾り */
+  --color-accent-text: #7a573c; /* ベージュ上の文字・小見出し */
+  --color-cta: #a94a32;         /* 行動ボタン専用（ほかに使わない） */
+  --color-cta-hover: #923e29;
+  --color-text: #2b3a3c;
+  --color-text-sub: #5d6b6c;
+  --color-bg: #f7f4ef;
+  --color-surface: #ffffff;
+  --color-border: #d9dfdd;
+  --color-band: #e9e4dc;
+  --color-band-text: #4f5c5d;
+
+  --font-sans: "Noto Sans JP", sans-serif;
+  --font-serif: "Noto Serif JP", serif;
+  --font-latin: "Cormorant Garamond", "Noto Serif JP", serif;
+
+  --radius-card: 16px;
+  --radius-btn: 999px;
+  --shadow-card: 0 8px 32px rgba(46, 94, 99, 0.10);
+  --shadow-btn: 0 8px 24px rgba(169, 74, 50, 0.28);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--color-bg); }
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "palt" 0;
+}
+
+/* 制作サンプルの帯 */
+.sample-band {
+  height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--color-band);
+  color: var(--color-band-text);
+  font-size: 11px; letter-spacing: 0.08em; line-height: 1;
+}
+.sample-band b { font-weight: 500; margin-right: 0.6em; padding: 3px 8px; border: 1px solid #b9b2a6; border-radius: 999px; font-size: 10px; letter-spacing: .12em; }
+
+/* ヘッダー */
+.header {
+  height: 56px; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { display: flex; align-items: center; gap: 8px; color: var(--color-main); text-decoration: none; }
+.logo svg { width: 18px; height: 22px; }
+.logo span { font-family: var(--font-latin); font-weight: 600; font-size: 20px; letter-spacing: 0.28em; line-height: 1; }
+.header-sub { font-family: var(--font-latin); font-size: 13px; letter-spacing: 0.2em; color: var(--color-text-sub); }
+
+/* ファーストビュー */
+.fv { position: relative; overflow: hidden; padding: 0 24px 24px; }
+.fv-inner { position: relative; z-index: 1; }
+
+/* 背景の飾り */
+.fv-deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.deco-pool {
+  position: absolute; width: 360px; height: 360px; right: -96px; top: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #ffffff 0%, var(--color-main-pale) 55%, #d6e6e6 100%);
+}
+.deco-ripple { position: absolute; border: 1px solid rgba(46, 94, 99, 0.14); border-radius: 50%; }
+.deco-ripple.r1 { width: 440px; height: 440px; right: -136px; top: -48px; }
+.deco-ripple.r2 { width: 520px; height: 520px; right: -176px; top: -88px; border-color: rgba(46, 94, 99, 0.08); }
+.deco-sand {
+  position: absolute; width: 220px; height: 220px; left: -120px; top: 300px;
+  border-radius: 50%; background: var(--color-accent); opacity: .7;
+}
+
+.fv-hero { display: flex; align-items: flex-start; justify-content: space-between; height: 340px; }
+
+.catch-block {
+  writing-mode: vertical-rl;
+  padding-top: 16px;
+  height: 320px;
+}
+.fv-label {
+  font-size: 12px; letter-spacing: 0.24em; line-height: 1;
+  color: var(--color-accent-text); font-weight: 500;
+  margin-left: 18px;
+  padding-top: 4px;
+}
+.fv-label::before { content: ""; display: inline-block; width: 1px; height: 20px; background: var(--color-accent-text); margin-bottom: 10px; vertical-align: middle; }
+.catch {
+  font-family: var(--font-serif); font-weight: 500;
+  font-size: 34px; line-height: 1.55; letter-spacing: 0.14em;
+  color: var(--color-text);
+}
+.catch em { font-style: normal; color: var(--color-main); position: relative; }
+.catch em::after {
+  /* 「やわらかい」の横に、水のにじみのような淡い線 */
+  content: ""; position: absolute; top: 0; bottom: 0; left: -6px; width: 6px;
+  border-radius: 3px; background: linear-gradient(to bottom, rgba(46,94,99,0) 0%, rgba(46,94,99,.22) 30%, rgba(46,94,99,.22) 70%, rgba(46,94,99,0) 100%);
+}
+
+.visual { position: relative; width: 200px; height: 340px; flex-shrink: 0; margin-right: -8px; }
+.visual .bottle { position: absolute; right: 18px; top: 8px; width: 150px; height: auto; }
+.visual .swatch { position: absolute; left: -10px; bottom: 6px; width: 120px; height: auto; }
+.visual .img-note { position: absolute; right: 8px; bottom: -2px; font-size: 10px; color: var(--color-text-sub); letter-spacing: .04em; line-height: 1; }
+
+.fv-body { margin-top: 12px; }
+.product-name { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; color: var(--color-main); }
+.product-name .en { font-family: var(--font-latin); font-weight: 600; font-size: 15px; letter-spacing: .2em; }
+.product-name .ja { font-size: 13px; font-weight: 500; letter-spacing: .08em; }
+.sub-copy { font-size: 14px; line-height: 1.85; color: var(--color-text); letter-spacing: .02em; }
+
+/* お試しカード */
+.offer {
+  position: relative; margin-top: 24px;
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 24px 20px 16px;
+}
+.badge {
+  position: absolute; top: -14px; left: 20px;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding: 0 14px;
+  background: var(--color-main); color: #fff;
+  border-radius: 999px;
+  font-size: 13px; font-weight: 700; letter-spacing: .08em; line-height: 1;
+}
+.badge svg { width: 14px; height: 14px; }
+.offer-lead { font-size: 14px; font-weight: 500; line-height: 1.6; color: var(--color-text); }
+.offer-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; margin-top: 4px; line-height: 1.4; }
+.offer-price .item { font-size: 13px; color: var(--color-text-sub); }
+.offer-price .yen { font-family: var(--font-sans); font-size: 26px; font-weight: 700; color: var(--color-text); letter-spacing: .02em; }
+.offer-price .yen small { font-size: 13px; font-weight: 500; margin-left: 2px; }
+.offer-price .ship { font-size: 12px; font-weight: 500; color: var(--color-main); border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; line-height: 1.2; }
+
+.btn-cta {
+  margin-top: 16px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; height: 56px;
+  background: var(--color-cta); color: #fff;
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-btn);
+  font-size: 16px; font-weight: 700; letter-spacing: .06em; text-decoration: none;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+.btn-cta:hover { background: var(--color-cta-hover); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(169,74,50,.32); }
+.btn-cta:focus-visible { outline: 3px solid var(--color-main); outline-offset: 3px; }
+.btn-cta .arrow { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.2); display: grid; place-items: center; }
+.btn-cta .arrow svg { width: 10px; height: 10px; }
+.offer-note { margin-top: 10px; text-align: center; font-size: 12px; color: var(--color-text-sub); line-height: 1.5; }
+
+/* ===== PC ===== */
+@media (min-width: 1024px) {
+  .sample-band { height: 32px; font-size: 12px; }
+  .header { height: 80px; padding: 0 64px; max-width: 1440px; margin: 0 auto; }
+  .logo svg { width: 22px; height: 27px; }
+  .logo span { font-size: 26px; }
+  .header-sub { font-size: 15px; }
+
+  .fv { padding: 0 64px; height: 788px; }
+  .fv-inner {
+    max-width: 1200px; height: 100%; margin: 0 auto;
+    display: grid; grid-template-columns: 168px 432px 1fr; gap: 0 56px; align-items: center;
+  }
+  .fv-hero { display: contents; }
+  .catch-block { grid-column: 1; grid-row: 1; height: 560px; padding-top: 0; align-self: center; justify-self: end; }
+  .fv-label { font-size: 14px; margin-left: 28px; }
+  .fv-label::before { height: 32px; margin-bottom: 14px; }
+  .catch { font-size: 52px; line-height: 1.5; }
+  .catch em::after { left: -10px; width: 8px; }
+
+  .fv-body { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .product-name .en { font-size: 18px; }
+  .product-name .ja { font-size: 15px; }
+  .product-name { margin-bottom: 16px; }
+  .sub-copy { font-size: 16px; line-height: 2; }
+  .offer { margin-top: 40px; padding: 32px 32px 20px; }
+  .badge { left: 32px; height: 32px; font-size: 14px; top: -16px; }
+  .offer-lead { font-size: 16px; }
+  .offer-price .yen { font-size: 32px; }
+  .btn-cta { height: 64px; font-size: 18px; margin-top: 20px; }
+  .offer-note { font-size: 13px; }
+
+  .visual { grid-column: 3; grid-row: 1; width: 100%; height: 640px; margin: 0; }
+  .visual .bottle { width: 270px; right: 150px; top: 40px; }
+  .visual .swatch { width: 220px; left: 20px; bottom: 60px; }
+  .visual .img-note { right: 24px; bottom: 24px; font-size: 11px; }
+
+  .deco-pool { width: 640px; height: 640px; right: 40px; top: 60px; }
+  .deco-ripple.r1 { width: 760px; height: 760px; right: -20px; top: 0; }
+  .deco-ripple.r2 { width: 900px; height: 900px; right: -90px; top: -70px; }
+  .deco-sand { width: 360px; height: 360px; left: -180px; top: 460px; }
+}
+</style>
+</head>
+<body>
+
+<div class="sample-band" role="note"><b>SAMPLE</b>制作サンプル｜架空の商品です</div>
+
+<header class="header">
+  <a class="logo" href="#" aria-label="MIZUNOHA">
+    <!-- 葉のかたちのしずく（ブランドマーク） -->
+    <svg viewBox="0 0 18 22" aria-hidden="true"><path d="M9 1C9 1 2 9.2 2 14a7 7 0 0 0 14 0C16 9.2 9 1 9 1Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 7.5V20" stroke="currentColor" stroke-width="1.1"/><path d="M9 13.5 12 11M9 16.5 6 14" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+    <span>MIZUNOHA</span>
+  </a>
+  <span class="header-sub">Moist Serum</span>
+</header>
+
+<section class="fv">
+  <div class="fv-deco" aria-hidden="true">
+    <div class="deco-ripple r2"></div>
+    <div class="deco-ripple r1"></div>
+    <div class="deco-pool"></div>
+    <div class="deco-sand"></div>
+  </div>
+
+  <div class="fv-inner">
+    <div class="fv-hero">
+      <div class="catch-block">
+        <p class="fv-label">忙しい毎日の、保湿美容液</p>
+        <h1 class="catch">夕方の肌まで、<br><em>やわらかい。</em></h1>
+      </div>
+
+      <div class="visual" aria-hidden="true">
+        <!-- ボトル（SVGで描いたイメージ） -->
+        <svg class="bottle" viewBox="0 0 200 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="capG" x1="0" x2="1">
+              <stop offset="0" stop-color="#c8b597"/><stop offset=".35" stop-color="#efe4d6"/><stop offset=".55" stop-color="#f8f2ea"/><stop offset="1" stop-color="#bba684"/>
+            </linearGradient>
+            <linearGradient id="glassG" x1="0" x2="1">
+              <stop offset="0" stop-color="#cfe1e2"/><stop offset=".18" stop-color="#f6fafa"/><stop offset=".5" stop-color="#e4eff0"/><stop offset=".82" stop-color="#d2e4e5"/><stop offset="1" stop-color="#b7d0d2"/>
+            </linearGradient>
+            <linearGradient id="liquidG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9cc3c5" stop-opacity=".25"/><stop offset="1" stop-color="#6fa4a7" stop-opacity=".45"/>
+            </linearGradient>
+            <radialGradient id="shadowG"><stop offset="0" stop-color="#2e5e63" stop-opacity=".22"/><stop offset="1" stop-color="#2e5e63" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="100" cy="402" rx="88" ry="12" fill="url(#shadowG)"/>
+          <!-- ポンプ -->
+          <rect x="88" y="6" width="24" height="16" rx="3" fill="url(#capG)"/>
+          <path d="M112 12h22a4 4 0 0 1 4 4v2h-26z" fill="url(#capG)"/>
+          <rect x="94" y="22" width="12" height="18" fill="#d8c9b2"/>
+          <!-- キャップ -->
+          <rect x="62" y="38" width="76" height="66" rx="8" fill="url(#capG)"/>
+          <rect x="62" y="96" width="76" height="8" rx="2" fill="#b9a482" opacity=".5"/>
+          <!-- 肩 -->
+          <rect x="70" y="104" width="60" height="12" fill="#e2ecec"/>
+          <!-- ガラスの本体 -->
+          <rect x="30" y="114" width="140" height="282" rx="28" fill="url(#glassG)" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.5"/>
+          <rect x="42" y="170" width="116" height="214" rx="20" fill="url(#liquidG)"/>
+          <rect x="42" y="170" width="116" height="214" rx="20" fill="#7fb0b3" opacity=".22"/>
+          <!-- 光 -->
+          <rect x="42" y="128" width="9" height="250" rx="4.5" fill="#fff" opacity=".85"/>
+          <rect x="150" y="140" width="4" height="200" rx="2" fill="#fff" opacity=".5"/>
+          <!-- ラベル -->
+          <rect x="64" y="200" width="72" height="140" rx="2" fill="#fbf8f3" opacity=".92"/>
+          <path d="M100 216c0 0-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" fill="none" stroke="#2e5e63" stroke-width="1"/>
+          <text x="100" y="256" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="600" font-size="11.5" letter-spacing="2.6" fill="#2e5e63">MIZUNOHA</text>
+          <line x1="84" y1="266" x2="116" y2="266" stroke="#2e5e63" stroke-width=".6"/>
+          <text x="100" y="282" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="9" letter-spacing="1.6" fill="#2b3a3c">MOIST SERUM</text>
+          <text x="100" y="324" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="8" letter-spacing="1" fill="#5d6b6c">30 mL</text>
+        </svg>
+
+        <!-- テクスチャー（とろみのひとすくい） -->
+        <svg class="swatch" viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="gelG" cx=".42" cy=".38" r=".7">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".45" stop-color="#eaf3f3" stop-opacity=".9"/><stop offset="1" stop-color="#b9d3d5" stop-opacity=".85"/>
+            </radialGradient>
+            <radialGradient id="gelShadow"><stop offset="0" stop-color="#2e5e63" stop-opacity=".18"/><stop offset="1" stop-color="#2e5e63" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="82" cy="88" rx="74" ry="14" fill="url(#gelShadow)"/>
+          <path d="M18 72c-6-16 8-34 30-38 10-18 40-24 56-12 22-4 44 10 40 32 10 12 2 32-22 34-18 10-48 10-66 2-22 4-40-4-38-18z" fill="url(#gelG)" stroke="#ffffff" stroke-width="1.2"/>
+          <path d="M44 48c8-10 22-14 34-10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+          <circle cx="112" cy="46" r="3.5" fill="#fff" opacity=".9"/>
+          <path d="M60 82c16 6 40 6 58-2" fill="none" stroke="#a9c9cb" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+        </svg>
+        <p class="img-note">※画像はイメージです</p>
+      </div>
+    </div>
+
+    <div class="fv-body">
+      <p class="product-name"><span class="en">MOIST SERUM</span><span class="ja">MIZUNOHA モイストセラム</span></p>
+      <p class="sub-copy">乾燥とごわつきが気になる肌に。<br>化粧水のあと、ひと塗りでうるおいを与えて、乾燥を防ぐ保湿美容液。</p>
+
+      <div class="offer">
+        <span class="badge"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.2 5.6 10 11.5 3.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>定期縛りなし</span>
+        <p class="offer-lead">まずは7日分。定期縛りなしで試せます。</p>
+        <p class="offer-price"><span class="item">初回お試しセット</span><span class="yen">1,100円<small>（税込）</small></span><span class="ship">送料無料</span></p>
+        <a class="btn-cta" href="#offer">7日分のお試しセットを見てみる<span class="arrow"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <p class="offer-note">定期購入ではありません。1回きりのお届けです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
