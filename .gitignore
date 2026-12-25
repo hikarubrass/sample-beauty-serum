@@ -18,8 +18,10 @@ build/
 *.mp4
 *.mov
 *.psd
-# 表示確認のスクリーンショット（作り直せる・大きい）
-screenshots/
+# 表示確認のスクリーンショット（作り直せる・大きい）。最初の画面の画像だけを入れる
+/screenshots/*
+!/screenshots/top-pc.png
+!/screenshots/top-sp.png
 
 # OS・エディタのごみ
 .DS_Store
