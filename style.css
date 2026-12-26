@@ -421,7 +421,7 @@ h3 { font-size: 17px; font-weight: 700; line-height: 1.6; color: var(--color-tex
   /* Keep the offer card's button, labels and heading inside their boxes */
   .offer-head { letter-spacing: .02em; }
   .offer-body { padding-left: 10px; padding-right: 10px; }
-  .terms { grid-template-columns: 1fr 1.25fr 1fr; }
+  .terms { grid-template-columns: 1fr 1.35fr 1fr; }
   .terms li { font-size: 12px; gap: 3px; }
   .btn-cta { font-size: 14px; gap: 6px; }
   /* Sticky bar: keep the button off the price */
