@@ -40,7 +40,7 @@ design/         デザインガイドと画面の案（サイトの表示には�
 
 ## 公開するとき
 
-`index.html`・`404.html`・`style.css`・`script.js`・`images/` をそのまま置きます。パスは相対なので、サブフォルダでも動きます。`<head>` の共有用の URL（`og:url`・`og:image`・`canonical`）だけは、公開した場所の完全な URL です。別の場所に置くときは書き直します。`404.html` は、GitHub Pages では設定なしで使われます。ほかのサーバーのサブフォルダに置くときは、`404.html` の終わりにあるリンクの行き先を直します。
+`index.html`・`404.html`・`style.css`・`script.js`・`images/` をそのまま置きます。`index.html` の中のパスは相対なので、サブフォルダでも動きます。`<head>` の共有用の URL（`og:url`・`og:image`・`canonical`）だけは、公開した場所の完全な URL です。別の場所に置くときは書き直します。`404.html` は、GitHub Pages では設定なしで使われます。`404.html` のリンク先（2か所の `/sample-beauty-serum/`）は、公開した場所の先頭です。別の場所に置くときは書き直します。
 
 架空の商品が検索に出て、本物とまちがわれないように、`noindex` を入れています。
 

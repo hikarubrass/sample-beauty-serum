@@ -113,7 +113,7 @@ h1 em { font-style: normal; color: var(--color-main); background: linear-gradien
 <div class="sample-band"><b>SAMPLE</b>制作サンプル｜架空の商品です</div>
 
 <header class="header">
-  <a class="logo" href="index.html" aria-label="MIZUNOHA（最初のページへ）">
+  <a class="logo" href="/sample-beauty-serum/" aria-label="MIZUNOHA（最初のページへ）">
     <svg viewBox="0 0 18 22" aria-hidden="true"><path d="M9 1C9 1 2 9.2 2 14a7 7 0 0 0 14 0C16 9.2 9 1 9 1Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 7.5V20M9 13.5 12 11M9 16.5 6 14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
     <span>MIZUNOHA</span>
   </a>
@@ -135,16 +135,15 @@ h1 em { font-style: normal; color: var(--color-main); background: linear-gradien
   </svg>
   <div class="message">
     <p>お探しのページは見つかりませんでした。<br>アドレスが変わったか、入力がちがうかもしれません。</p>
-    <a class="btn" href="index.html">最初のページへ戻る<span class="arrow" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <a class="btn" href="/sample-beauty-serum/">最初のページへ戻る<span class="arrow" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   </div>
 </main>
 
 <script>
-// 深いアドレスで開かれたときに、リンクがサイトの先頭を指すように直す。
-// GitHub Pages では、アドレスの1段目がサイトの場所になる。404.html を直接開いたときは、そのままでよい
-if (location.protocol !== 'file:' && !location.pathname.endsWith('/404.html')) {
-  const home = location.hostname.endsWith('.github.io') ? `/${location.pathname.split('/')[1]}/` : '/';
-  document.querySelectorAll('a').forEach((link) => link.setAttribute('href', home));
+// リンク先は、公開している場所の先頭。どの深さのアドレスで開かれても、JavaScript なしで戻れる。
+// 手元でこのファイルを直接開いたときだけ、となりの index.html に直す
+if (location.protocol === 'file:') {
+  document.querySelectorAll('a').forEach((link) => link.setAttribute('href', 'index.html'));
 }
 </script>
 </body>
