@@ -254,3 +254,189 @@ Google Fonts:
 - 価格・条件の数字は、ファーストビュー・お試しセット・最後の呼びかけ・追従ボタンで **必ず同じ**にする（1,100円（税込）・送料無料・定期縛りなし・1回きり）
 - 「今だけ」「限定」「残り◯個」「◯%OFF」、取り消し線の価格、カウントダウンは **入れない**
 - 条件のタイルは3つまで。増やすときはデザインから見直す
+
+## 9. 文字を大きくしたとき（2026-12-28）
+ブラウザの文字の大きさの設定（125・150・200%）に合わせて、文字が大きくなるようにする。**ふつうの大きさの見た目は変えない。** 見本の画像: `large-text-200.png`（200%。左が320px、右が390px の最初の画面）
+
+### 9-1. 考え方
+- 長さは `px` から `rem` に変える（16で割る）。文字だけでなく、余白・高さ・絵の大きさも変える。1〜2px の線と `--shadow-*` は `px` のまま
+- 切りかえの幅は `em` に変える。文字を大きくすると、画面が狭くなったのと同じ並びに自動で変わる
+
+| いま | 変えたあと |
+|---|---|
+| `max-width:359.98px` | `22.4987em` |
+| `max-width:374px` | `23.375em` |
+| `min-width:768px` | `48em` |
+| `max-width:1023px` | `63.9375em` |
+| `min-width:1024px` | `64em` |
+
+- これだけで足りないのは、画面の幅が文字の20倍より狭いとき。そこだけ **大きな文字の形**（`max-width:19.99em`）を使う。ふつうの大きさの320px はちょうど20倍なので、当たらない（320px より狭い画面では、ふつうの大きさでもこの形になる）
+
+| | 100% | 125% | 150% | 200% |
+|---|---|---|---|---|
+| 320px | いまのまま | 大きな文字の形 | 大きな文字の形・狭い | 大きな文字の形・狭い |
+| 390px | いまのまま | 大きな文字の形 | 大きな文字の形 | 大きな文字の形・狭い |
+| 430px | いまのまま | いまのスマホの並び | 大きな文字の形 | 大きな文字の形・狭い |
+| 768px | いまのまま | いまのスマホの並び | いまのスマホの並び | いまのスマホの並び |
+| 1280px | いまのまま | いまのPCの並び | いまのタブレットの並び | いまのスマホの並び |
+
+「狭い」は、幅が文字の14倍より狭いとき（`max-width:13.99em`）。
+
+### 9-2. 大きな文字の形で決めたこと
+| 所 | 決めたこと |
+|---|---|
+| キャッチコピー | 縦書きをやめて横書き。見出し → 絵 → 説明の順に縦に積む。大きさは `calc(.9375rem + 17px)`、幅375px 以上は `calc(1.5rem + 8px)`。「夕方の／肌まで、／やわらかい。」のかたまりで折る |
+| 絵 | 文字に合わせて大きくしない。幅200px（375px 以上は220px、狭いときは160px）で中央。「※画像はイメージです」は絵の下 |
+| 帯・ヘッダー | 高さを決めず、折り返す。店の名前は `calc(.5rem + 12px)`、字の間 .1em |
+| 価格 | セットの名前・7日分・値段を縦に積み、左にそろえる。「（税込）」は入らないときだけ次の行へ |
+| 送料無料などの3つ | 1列に積む。左にそろえる |
+| 主なボタン | 文字は `.9375rem`。「7日分の／お試しセットを／見てみる」で折る。高さは60px 以上で、文に合わせてのびる。角丸28px。狭いときは矢印を出さない |
+| 条件の表 | 項目名を上、中身を下に積む |
+| 節の見出し | `calc(.625rem + 14px)`、字の間0。最後の呼びかけは `calc(.75rem + 16px)` |
+| 使い方・1日の流れ | 絵と番号を上、文を下に。つなぎの線は出さない |
+
+**見出しの大きさの上限**: 画面の幅だけの上限（`vw`・`min()`）は付けない。上の式は、文字を大きくするほど必ず大きくなる。
+
+| 実際の大きさ | 100% | 125% | 150% | 200% |
+|---|---|---|---|---|
+| キャッチ 320px | 32 | 35.75 | 39.5 | 47 |
+| キャッチ 390px | 32 | 38 | 44 | 56 |
+| 値段の数字 320px | 42 | 52.5 | 54 | 72 |
+| 値段の数字 390px | 42 | 52.5 | 63 | 72 |
+| 主なボタン 320px | 14 | 18.75 | 22.5 | 30 |
+| 主なボタン 390px | 17 | 18.75 | 22.5 | 30 |
+| 節の見出し | 24 | 26.5 | 29 | 34 |
+
+見出しと値段は2倍までは大きくしない。もとが大きく、「やわらかい。」の6文字を1行に入れるため。本文・ボタン・条件の文は、ほぼ設定のとおりに大きくなる。
+
+### 9-3. 下に固定のボタン
+- 大きな文字の形では、値段の文を外してボタン1行だけにする。高さは 2.75rem＋17px（125%で72px、150%で83px、200%で105px）
+- **画面の高さの20%まで**: 高さが文字の16.5倍より低いとき（200%なら528px 未満）は出さない
+- 大きな文字の形でない幅では、高さが文字の20倍より低いとき（ふつうの大きさなら320px 未満）は出さない
+- 幅1024px 以上では、文字を大きくしてスマホの並びになっても出さない
+- 出さないときは、ページの下の余白 `--sticky-space` も0にする
+
+### 9-4. 折れ目
+- 言葉のかたまりごとに `<span class="w">` で包む。`<wbr>` と `inline-block` は、読み上げの名前に空白が入るので使わない。間に空白や改行を入れない
+- かたまりの並び全体を、もう1つの `<span>` で包む（ボタンなどの中では、包まないと1つずつ離れて並ぶ）
+- `.w` が効くのは、文字を大きくしたときだけ。ふつうの大きさの折れ目は変えない
+- 包む所（`／`がかたまりの切れ目）:
+  - ボタン: 7日分の／お試しセットを／見てみる、7日分の／お試しセットを／申し込む、7日分を／試してみる
+  - 帯・条件の頭: 制作サンプル｜／架空の商品です、まずは／7日分。／定期縛りなしで／試せます。、初回／お試しセット
+  - 最初の画面: 忙しい／毎日の、／保湿美容液、夕方の／肌まで、（／やわらかい。）
+  - 節の見出し: 乾燥の／サイン／かもしれません。、化粧水だけで／寝ちゃう／夜にも、／ひと塗りの／うるおいを。、うるおった／肌で、／1日を／はじめる。、毎日／使うものだから、／シンプルに。、使い方は、／化粧水の／あとに／ひと塗り。、お使い／いただいた／方の声、まずは／7日分から、／試して／みませんか。、よくある／質問、夕方の／肌まで、／やわらかく。
+  - 悩みの一覧: 夕方、／ほおが／つっぱる、洗顔のあと、／肌が／ゴワっと／かたく／感じる、化粧水が／なじみにくい／気がする、疲れた夜は、／化粧水だけで／寝てしまう、美容液を／選ぶのに、／もう失敗／したくない
+  - 小さな見出し: メイク前の／肌を／整える、乾燥から／肌を守る、ごわつき／がちな肌を、3つの／保湿成分、とろみなのに、／べたつきにくい、無香料・／無着色、朝晩の／2回が／おすすめです。
+- いまある `.nw` は、大きな文字の形では `inline` に戻す
+
+### 9-5. 足す CSS
+`rem` と `em` に変えた `style.css` の **いちばん下** に、このまま足す。写しで動くことを確かめた。
+
+```css
+/* 言葉のかたまり。文字を大きくしたときだけ効かせる（ふつうの大きさでは、どちらの条件にも当たらない） */
+@media (max-width: 19.99em), (min-width: 375px) and (max-width: 23.4em), (min-width: 768px) and (max-width: 47.99em), (min-width: 1025px) and (max-width: 64em) { .w { white-space: nowrap; } }
+
+/* ===== 大きな文字の形（幅が文字の20倍より狭いとき） ===== */
+@media (max-width: 19.99em) {
+  :root { --section-py: 56px; --head-gap: 24px; --gutter: 16px; --card-pad: 20px 16px; --sticky-space: calc(2.75rem + 33px); }
+  html { scroll-padding-bottom: calc(2.75rem + 25px); }
+  body { overflow-wrap: anywhere; }
+  .nw { display: inline; }
+  .sub-copy br, .body-text br, .cta-text br, .sec-head h2 br { display: none; }
+  .sample-band { height: auto; min-height: 28px; flex-wrap: wrap; gap: 4px 0; padding: 4px 12px; line-height: 1.4; text-align: center; }
+  .header { height: auto; min-height: 52px; flex-wrap: wrap; padding: 4px 16px; }
+  .logo span, .footer-logo span { font-size: calc(.5rem + 12px); letter-spacing: .1em; }
+  .header-sub { letter-spacing: .08em; line-height: 1.4; }
+
+  .fv { padding: 0 16px 24px; }
+  .fv-hero { display: block; height: auto; }
+  .catch-block { writing-mode: horizontal-tb; height: auto; padding-top: 8px; }
+  .fv-label { margin: 0 0 8px; padding: 0; letter-spacing: .06em; line-height: 1.5; }
+  .fv-label::before { display: none; }
+  .catch { font-size: calc(.9375rem + 17px); line-height: 1.4; letter-spacing: 0; }
+  .catch em { padding: 0; background: linear-gradient(transparent 60%, var(--color-marker) 60%); }
+  .visual { width: auto; height: auto; margin: 8px 0 0; text-align: center; }
+  .visual .scene { position: static; width: 200px; margin: 0 auto; }
+  .visual .img-note { position: static; margin-top: 4px; line-height: 1.5; }
+  .fv-body { margin-top: 16px; }
+  .product-name .en { letter-spacing: .08em; }
+  .product-name .ja { letter-spacing: .02em; white-space: normal; }
+
+  .offer-head { height: auto; min-height: 32px; padding: 8px 12px; line-height: 1.4; letter-spacing: .02em; }
+  .offer-body { padding: 16px 12px; }
+  .offer-row { display: block; }
+  .offer-price { margin-top: 12px; text-align: left; }
+  .offer-price .tax { display: inline-block; margin: 0; white-space: nowrap; }
+  .terms { grid-template-columns: 1fr; gap: 4px; }
+  .terms li { height: auto; min-height: 40px; justify-content: flex-start; gap: 8px; padding: 6px 12px; font-size: .8125rem; line-height: 1.4; text-align: left; }
+  .btn-cta { height: auto; min-height: 60px; padding: 12px 16px; border-radius: 28px; font-size: .9375rem; line-height: 1.4; letter-spacing: .02em; white-space: normal; text-align: center; }
+  .btn-cta:focus-visible { border-radius: 28px; }
+
+  .sec-head h2 { font-size: calc(.625rem + 14px); letter-spacing: 0; line-height: 1.5; }
+  .cta-title { font-size: calc(.75rem + 16px); letter-spacing: 0; line-height: 1.5; }
+  .sec-en { letter-spacing: .12em; }
+  .checklist { padding: 4px 12px; }
+  .checklist svg { width: 22px; height: 22px; }
+  .solution-visual { max-width: 280px; margin: 0 auto 16px; text-align: center; }
+  .solution-visual::before { width: 240px; height: 240px; top: 24px; }
+  .solution-visual .img-note { position: static; margin-top: 4px; line-height: 1.5; }
+  .steps .nw { white-space: nowrap; }
+  .timeline::before { display: none; }
+  .timeline li { padding-left: 0; }
+  .tl-icon { position: static; margin-bottom: 8px; }
+  .steps li { grid-template-columns: auto auto 1fr; gap: 8px 12px; }
+  .steps li p { grid-column: 1 / -1; }
+  .steps li + li::before { display: none; }
+  .steps li + li { margin-top: 32px; }
+  .step-num { font-size: calc(1.25rem + 20px); }
+  .howto-tip { border-radius: 24px; padding: 10px 16px; }
+
+  .offer-product { flex-wrap: wrap; }
+  .offer-table, .offer-table tbody, .offer-table tr, .offer-table th, .offer-table td { display: block; width: auto; }
+  .offer-table { font-size: .875rem; }
+  .offer-table th { padding: 10px 0 0; }
+  .offer-table td, .offer-table tr:last-child td { padding: 2px 0 10px; border: 0; }
+  .offer-table tr:last-child { border-bottom: 1px solid var(--color-border); }
+  .offer-table tr:last-child th { border-bottom: 0; }
+  .offer-table .is-returns:last-child th, .offer-table .is-returns:last-child td { padding-left: 10px; padding-right: 10px; }
+  .offer-note a { display: inline; padding: 0; margin: 0; }
+  .faq summary { padding-right: 28px; gap: 8px; }
+  .faq .q, .faq .a-mark { width: auto; }
+  .faq .a { gap: 8px; }
+  .footer { padding: 40px 16px calc(32px + var(--sticky-space)); }
+
+  /* 下に固定のボタン: 値段の文を外し、ボタン1行だけにする */
+  .sticky-info { display: none; }
+  .js .sticky-cta { height: auto; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+  .sticky-cta .btn-cta { flex: 1; height: auto; min-height: 2.75rem; padding: 4px 8px; font-size: .875rem; border-radius: 28px; white-space: nowrap; }
+}
+/* 390px 前後は、見出しをもう少し大きくできる */
+@media (max-width: 19.99em) and (min-width: 375px) { .catch { font-size: calc(1.5rem + 8px); } .visual .scene { width: 220px; } }
+/* さらに狭いとき（幅が文字の14倍より狭い） */
+@media (max-width: 13.99em) {
+  .btn-cta .arrow { display: none; }
+  .offer-price { white-space: normal; line-height: 1.3; }
+  .offer-price .num { font-size: 2.25rem; }
+  .fv .visual .scene { width: 160px; }
+}
+/* 高さが足りないときは、下に固定のボタンを出さない */
+@media (max-width: 19.99em) and (max-height: 16.49em), (min-width: 20em) and (max-height: 19.99em) { .js .sticky-cta { display: none; } :root { --sticky-space: 0px; } html { scroll-padding-bottom: 0; } }
+/* 広い画面で文字を大きくしたとき（スマホの並びになる）: 見出しと絵が左右に離れないように、中央にまとめる */
+@media (min-width: 768px) and (max-width: 47.99em) { .fv-inner { max-width: 26rem; margin: 0 auto; } }
+/* 1024px 以上では、文字を大きくしても下に固定のボタンを出さない */
+@media (min-width: 1024px) { .js .sticky-cta { display: none; } :root { --sticky-space: 0px; } }
+```
+
+### 9-6. 実装の注意
+- `.fv-hero`・`.offer-head`・`.terms li`・`.btn-cta` などの固定の高さは、上の CSS が大きな文字の形で `auto` と `min-height` に変える。ほかの幅では `rem` の高さのままで入る
+- 表を `display:block` にすると、表として読まれないブラウザがある。`table`・`tbody`・`tr`・`th`・`td` に `role="table"`・`rowgroup`・`row`・`rowheader`・`cell` を付ける
+- **404.html**: CSS が中にあるので、同じように `rem` と `em` に変える。帯は「SAMPLE」を折らず、「制作サンプル｜／架空の商品です」で折る。ロゴ・見出し・ボタンは 9-2 と同じ大きさと折り方。写しでは試していないので、320px の200%から確かめる
+- 確かめるときは、ブラウザの文字の大きさの設定を変える。`html` の `font-size` を変える方法では、`em` の切りかえが動かない
+- 言葉を `<span>` で分けると、文字の位置が最大0.02px ずれ、文字のふちの色がわずかに変わる所がある。**ふつうの大きさの合格は、部品の位置と大きさの差が0.1px 未満で、折れ目が同じこと**
+
+### 9-7. 確かめたこと
+写しで、Chrome の文字の大きさの設定を20・24・32px に変えて見た。
+- 320・390・430・768・1280px の125・150・200%: 横のはみ出しなし、枠から出る文字なし、`.w` の途中の折れなし
+- ふつうの大きさ（320〜1280px の7つの幅）: 部品416個の位置と大きさの差は0.02px まで。折れ目は同じ
+- 本文の途中では、「なりませんでし／た。」のような折れが残る（折り返しはブラウザにまかせる）
+- まだ: 404、実機、Safari、Firefox、読み上げソフト
