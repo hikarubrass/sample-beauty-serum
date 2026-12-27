@@ -28,7 +28,7 @@
   --font-serif: "Noto Serif JP", serif;
   --font-latin: "Cormorant Garamond", "Noto Serif JP", serif;
   --shadow-btn: 0 10px 24px rgba(169, 74, 50, 0.34), 0 2px 4px rgba(169, 74, 50, 0.24);
-  --gutter: 20px;
+  --gutter: 1.25rem;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -36,81 +36,99 @@ body {
   min-height: 100vh;
   display: flex; flex-direction: column;
   background: var(--color-bg); color: var(--color-text);
-  font-family: var(--font-sans); font-size: 15px; line-height: 1.8;
+  font-family: var(--font-sans); font-size: .9375rem; line-height: 1.8;
   line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere;
   overflow-x: hidden;
 }
 @supports (overflow: clip) { body { overflow-x: clip; } }
 svg { display: block; }
-a:focus-visible { outline: 3px solid var(--color-main); outline-offset: 3px; border-radius: 4px; }
+a:focus-visible { outline: 3px solid var(--color-main); outline-offset: 3px; border-radius: .25rem; }
 
 .sample-band {
-  min-height: 28px; padding: 2px var(--gutter);
+  min-height: 1.75rem; padding: .125rem var(--gutter);
   display: flex; align-items: center; justify-content: center;
   background: var(--color-band); color: var(--color-band-text);
-  font-size: 12px; letter-spacing: .08em; line-height: 1.2;
+  font-size: .75rem; letter-spacing: .08em; line-height: 1.2;
 }
-.sample-band b { font-weight: 500; margin-right: .6em; padding: 3px 8px; border: 1px solid var(--color-band-pill); border-radius: 999px; line-height: 1; letter-spacing: .12em; }
+.sample-band b { font-weight: 500; margin-right: .6em; padding: .1875rem .5rem; border: 1px solid var(--color-band-pill); border-radius: 999px; line-height: 1; letter-spacing: .12em; }
 
-.header { width: 100%; max-width: 1440px; margin: 0 auto; min-height: 52px; padding: 0 var(--gutter); display: flex; align-items: center; }
-.logo { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--color-main); text-decoration: none; }
-.logo svg { width: 18px; height: 22px; }
-.logo span { font-family: var(--font-latin); font-weight: 600; font-size: 20px; letter-spacing: .28em; line-height: 1; }
+.header { width: 100%; max-width: 90rem; margin: 0 auto; min-height: 3.25rem; padding: 0 var(--gutter); display: flex; align-items: center; }
+.logo { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; color: var(--color-main); text-decoration: none; }
+.logo svg { width: 1.125rem; height: 1.375rem; }
+.logo span { font-family: var(--font-latin); font-weight: 600; font-size: 1.25rem; letter-spacing: .28em; line-height: 1; }
 
 main {
-  flex: 1; width: 100%; max-width: 1200px; margin: 0 auto;
-  padding: 24px var(--gutter) 64px;
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px 16px; align-content: center;
+  flex: 1; width: 100%; max-width: 75rem; margin: 0 auto;
+  padding: 1.5rem var(--gutter) 4rem;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem 1rem; align-content: center;
 }
 h1 {
   writing-mode: vertical-rl;
-  font-family: var(--font-serif); font-weight: 500; font-size: 32px; line-height: 1.55; letter-spacing: .14em;
+  font-family: var(--font-serif); font-weight: 500; font-size: 2rem; line-height: 1.55; letter-spacing: .14em;
   white-space: nowrap;
 }
 h1 em { font-style: normal; color: var(--color-main); background: linear-gradient(90deg, var(--color-marker) 0 36%, transparent 36%); }
-.water { align-self: end; width: 100%; max-width: 560px; height: auto; margin: 0 auto; overflow: visible; }
+.water { align-self: end; width: 100%; max-width: 35rem; height: auto; margin: 0 auto; overflow: visible; }
 .ring { fill: none; stroke: var(--color-main); }
 .message { grid-column: 1 / -1; }
 .btn {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  width: 100%; max-width: 440px; min-height: 60px; margin-top: 24px; padding: 8px 20px;
+  display: flex; align-items: center; justify-content: center; gap: .625rem;
+  width: 100%; max-width: 27.5rem; min-height: 3.75rem; margin-top: 1.5rem; padding: .5rem 1.25rem;
   background: linear-gradient(180deg, var(--color-cta-top) 0%, var(--color-cta) 55%);
   box-shadow: var(--shadow-btn), inset 0 1px 0 rgba(255, 255, 255, .22);
   color: #fff; border-radius: 999px;
-  font-size: 17px; font-weight: 700; letter-spacing: .03em; line-height: 1.4; text-decoration: none;
+  font-size: 1.0625rem; font-weight: 700; letter-spacing: .03em; line-height: 1.4; text-decoration: none;
 }
 .btn:hover { background: var(--color-cta-hover); }
 .btn:focus-visible { border-radius: 999px; }
-.arrow { flex-shrink: 0; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--color-cta); }
-.arrow svg { width: 10px; height: 10px; }
+.arrow { flex-shrink: 0; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--color-cta); }
+.arrow svg { width: .625rem; height: .625rem; }
 
 /* 高さの低いスマホ: 戻るボタンが最初の画面に入るように詰める */
-@media (max-width: 767.98px) and (max-height: 640px) {
-  main { padding-top: 8px; padding-bottom: 32px; row-gap: 16px; }
-  h1 { font-size: 28px; }
-  .btn { margin-top: 16px; }
+@media (max-width: 47.99875em) and (max-height: 40em) {
+  main { padding-top: .5rem; padding-bottom: 2rem; row-gap: 1rem; }
+  h1 { font-size: 1.75rem; }
+  .btn { margin-top: 1rem; }
 }
-@media (min-width: 768px) {
-  :root { --gutter: 40px; }
-  main { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (min-width: 48em) {
+  :root { --gutter: 2.5rem; }
+  main { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
   .message { grid-column: 2; grid-row: 1; }
   .water { grid-column: 3; grid-row: 1; align-self: center; }
 }
-@media (min-width: 1024px) {
-  :root { --gutter: 64px; }
-  .sample-band { min-height: 32px; font-size: 13px; }
-  .sample-band b { font-size: 12px; }
-  .header { min-height: 76px; }
-  .logo svg { width: 22px; height: 27px; }
-  .logo span { font-size: 26px; }
-  main { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr); gap: 72px; }
-  h1 { font-size: 48px; }
+@media (min-width: 64em) {
+  :root { --gutter: 4rem; }
+  .sample-band { min-height: 2rem; font-size: .8125rem; }
+  .sample-band b { font-size: .75rem; }
+  .header { min-height: 4.75rem; }
+  .logo svg { width: 1.375rem; height: 1.6875rem; }
+  .logo span { font-size: 1.625rem; }
+  main { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr); gap: 4.5rem; }
+  h1 { font-size: 3rem; }
 }
+
+/* ブラウザの文字の大きさの設定を大きくしたとき。条件と数字は style.css と同じ */
+@media (max-width: 19.99em), (min-width: 375px) and (max-width: 23.4em), (min-width: 768px) and (max-width: 47.99em), (min-width: 1025px) and (max-width: 64em) { .w { white-space: nowrap; } }
+@media (max-width: 19.99em) {
+  :root { --gutter: 16px; }
+  .sample-band { flex-wrap: wrap; gap: 4px 0; padding: 4px 12px; line-height: 1.4; text-align: center; }
+  .header { padding: 4px 16px; }
+  .logo span { font-size: calc(.5rem + 12px); letter-spacing: .1em; }
+  main { display: block; padding: 8px 16px 40px; }
+  h1 { writing-mode: horizontal-tb; font-size: calc(.9375rem + 17px); line-height: 1.4; letter-spacing: 0; white-space: normal; }
+  h1 em { background: linear-gradient(transparent 60%, var(--color-marker) 60%); }
+  .water { width: 200px; margin: 16px auto; }
+  .message br { display: none; }
+  .btn { padding: 12px 16px; border-radius: 28px; font-size: .9375rem; letter-spacing: .02em; text-align: center; }
+  .btn:focus-visible { border-radius: 28px; }
+}
+@media (max-width: 19.99em) and (min-width: 375px) { h1 { font-size: calc(1.5rem + 8px); } .water { width: 220px; } }
+@media (max-width: 13.99em) { .btn .arrow { display: none; } .water { width: 160px; } }
 </style>
 </head>
 <body>
 
-<div class="sample-band"><b>SAMPLE</b>制作サンプル｜架空の商品です</div>
+<div class="sample-band"><b>SAMPLE</b><span><span class="w">制作サンプル｜</span><span class="w">架空の商品です</span></span></div>
 
 <header class="header">
   <a class="logo" href="/sample-beauty-serum/" aria-label="MIZUNOHA（最初のページへ）">
@@ -120,7 +138,7 @@ h1 em { font-style: normal; color: var(--color-main); background: linear-gradien
 </header>
 
 <main>
-  <h1>ページが、<br><em>見つかりません。</em></h1>
+  <h1><span class="w">ページが、</span><br><em><span class="w">見つかり</span><span class="w">ません。</span></em></h1>
   <!-- ボトルのない水面。しずくと波紋だけを残す -->
   <svg class="water" viewBox="0 0 400 420" aria-hidden="true">
     <defs>
@@ -135,7 +153,7 @@ h1 em { font-style: normal; color: var(--color-main); background: linear-gradien
   </svg>
   <div class="message">
     <p>お探しのページは見つかりませんでした。<br>アドレスが変わったか、<br>入力がちがうかもしれません。</p>
-    <a class="btn" href="/sample-beauty-serum/">最初のページへ戻る<span class="arrow" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <a class="btn" href="/sample-beauty-serum/"><span><span class="w">最初の</span><span class="w">ページへ</span><span class="w">戻る</span></span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   </div>
 </main>
 
